@@ -53,7 +53,7 @@ function loadSalesIQ() {
   // Respecter le choix explicite de désactivation
   if (localStorage.getItem('rocketit_salesiq_disabled') === 'true') return;
   if (window.$zoho && window.$zoho.salesiq && document.getElementById('zsiqscript')) return;
-    // Nouveau format de code Zoho SalesIQ (le code widget est passé dans l'URL : ?wc=)
+  // Nouveau format de code Zoho SalesIQ (le code widget est passé dans l'URL : ?wc=)
   window.$zoho = window.$zoho || {};
   window.$zoho.salesiq = window.$zoho.salesiq || { ready: function() {} };
   const s = document.createElement("script");
