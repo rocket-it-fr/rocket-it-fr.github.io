@@ -53,17 +53,13 @@ function loadSalesIQ() {
   // Respecter le choix explicite de désactivation
   if (localStorage.getItem('rocketit_salesiq_disabled') === 'true') return;
   if (window.$zoho && window.$zoho.salesiq && document.getElementById('zsiqscript')) return;
+    // Nouveau format de code Zoho SalesIQ (le code widget est passé dans l'URL : ?wc=)
   window.$zoho = window.$zoho || {};
-  window.$zoho.salesiq = window.$zoho.salesiq || {
-    widgetcode: "siq8555576954171dd06d9d2b71f74e165891ea1e734a38740064f4ea3ed0609cf7",
-    values: {},
-    ready: function() {}
-  };
+  window.$zoho.salesiq = window.$zoho.salesiq || { ready: function() {} };
   const s = document.createElement("script");
-  s.type = "text/javascript";
   s.id = "zsiqscript";
   s.defer = true;
-  s.src = "https://salesiq.zohopublic.eu/widget";
+  s.src = "https://salesiq.zohopublic.eu/widget?wc=siq8555576954171dd06d9d2b71f74e165891ea1e734a38740064f4ea3ed0609cf7";
   document.head.appendChild(s);
 }
 
