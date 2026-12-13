@@ -389,7 +389,8 @@ def build_references():
     for nom, logo, slug in REFERENCES:
         h = logo_height(logo)
         img = '<img src="%s" alt="Logo %s" loading="lazy" style="height:%dpx">' % (logo, attr(nom), h)
-        img_m = '<img src="%s" alt="%s" loading="lazy" style="height:%dpx">' % (logo, attr(nom), round(h * 0.8))
+        # Bandeau défilant : chargement immédiat (le lazy-loading ne se déclenche pas sur un élément animé hors écran, notamment sur iPhone)
+        img_m = '<img src="%s" alt="%s" decoding="async" style="height:%dpx">' % (logo, attr(nom), round(h * 0.8))
         if slug and slug in SLUGS_PUBLIES:
             tiles.append('        <a class="ref-card" href="%s.html" title="Voir l\'étude de cas %s">%s</a>' % (slug, attr(nom), img))
             items.append('<a class="logo-item" href="%s.html" tabindex="-1">%s</a>' % (slug, img_m))
