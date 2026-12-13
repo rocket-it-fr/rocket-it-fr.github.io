@@ -399,3 +399,145 @@ a.card:hover::after { opacity: 1; transform: translateX(0); }
   .hero-cta-group .btn { width: 100%; justify-content: center; }
   .hero-partner-link { width: 100%; max-width: none; box-sizing: border-box; }
 }
+
+
+/* =============================================================
+   ÉTUDES DE CAS — realisations.html + pages cas-client-*.html
+   ============================================================= */
+
+/* Tuiles secteurs (cliquables = filtres) */
+.sectors-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; margin-top: 0.5rem; }
+.sector { display: flex; flex-direction: column; align-items: center; background: var(--bg-card); border: 1px solid var(--border); border-radius: 8px; padding: 1.5rem 1.25rem 1.25rem; box-shadow: var(--shadow-card); text-align: center; color: inherit; transition: all 0.3s var(--ease); }
+a.sector:hover, a.sector:focus-visible { transform: translateY(-4px); box-shadow: var(--shadow-card-hover); border-color: var(--border-lavande); color: inherit; }
+a.sector.is-active { border-color: var(--violet); box-shadow: 0 0 0 2px var(--violet) inset, var(--shadow-card-hover); }
+.sector-icon { font-size: 2.25rem; margin-bottom: 0.75rem; }
+.sector h3 { font-size: 1rem; color: var(--violet); margin-bottom: 0.5rem; }
+.sector p { color: var(--text-muted); font-size: 0.85rem; line-height: 1.5; }
+.sector-count { margin-top: auto; padding-top: 0.9rem; font-family: var(--font-display); font-size: 0.66rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--mint-darker); }
+a.sector .sector-count::after { content: ' →'; }
+
+/* Barre de filtre active */
+.case-filter-status { display: flex; align-items: center; flex-wrap: wrap; gap: 0.75rem; margin: 0 0 1.5rem; padding: 0.85rem 1.1rem; background: var(--bg-card); border: 1px solid var(--border-lavande); border-radius: 8px; font-size: 0.92rem; }
+.case-filter-status[hidden] { display: none; }
+.case-filter-status strong { color: var(--violet); }
+.case-filter-reset { margin-left: auto; background: none; border: 1px solid var(--violet); color: var(--violet); border-radius: 100px; padding: 0.35rem 0.9rem; font-family: var(--font-body); font-size: 0.82rem; font-weight: 600; cursor: pointer; transition: all 0.2s var(--ease); }
+.case-filter-reset:hover { background: var(--violet); color: var(--lavande); }
+
+/* Cartes de cas (liste + "autres réalisations") */
+.case-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 1.5rem; }
+.case-card, #etudes-de-cas { scroll-margin-top: 90px; }
+.case-card[hidden] { display: none; }
+.case-card-link { display: flex; flex-direction: column; height: 100%; background: var(--bg-card); border: 1px solid var(--border); border-radius: 12px; padding: 1.75rem; box-shadow: var(--shadow-card); color: inherit; transition: all 0.3s var(--ease); }
+.case-card-link:hover, .case-card-link:focus-visible { transform: translateY(-4px); box-shadow: var(--shadow-card-hover); border-color: var(--border-lavande); color: inherit; }
+.case-card-top { display: flex; align-items: center; gap: 0.75rem; margin-bottom: 1rem; }
+.case-card-icon { flex: 0 0 auto; width: 44px; height: 44px; display: grid; place-items: center; border-radius: 50%; background: var(--bg-lavande); font-size: 1.3rem; }
+.case-card-icon img { width: 100%; height: 100%; object-fit: contain; border-radius: 50%; background: #fff; padding: 4px; }
+.case-tag { display: inline-block; padding: 0.3rem 0.75rem; background: var(--bg-lavande); color: var(--violet); border-radius: 100px; font-family: var(--font-display); font-size: 0.64rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; }
+.case-card h3 { font-size: 1.08rem; line-height: 1.35; color: var(--violet); margin-bottom: 0.75rem; }
+.case-card p { color: var(--text-muted); font-size: 0.92rem; line-height: 1.6; margin-bottom: 1.25rem; }
+.case-card-modules { display: flex; flex-wrap: wrap; gap: 0.35rem; margin-bottom: 1.25rem; }
+.case-module { padding: 0.28rem 0.65rem; background: var(--bg-soft); color: var(--violet); border-radius: 4px; font-size: 0.74rem; font-weight: 600; font-family: var(--font-display); letter-spacing: 0.04em; }
+.case-module.more { background: transparent; color: var(--text-muted); }
+.case-card-more { margin-top: auto; font-family: var(--font-display); font-size: 0.72rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--mint-darker); }
+.case-card-more::after { content: ' →'; transition: margin 0.3s var(--ease); }
+.case-card-link:hover .case-card-more::after { margin-left: 4px; }
+.case-more-box { background: var(--mint-bg); border: 2px dashed var(--mint-dark); border-radius: 8px; padding: 2rem; text-align: center; margin-top: 2.5rem; }
+.case-more-box h3 { color: var(--mint-darker); margin-bottom: 0.75rem; }
+.case-more-box p { color: var(--text-muted); }
+
+/* Page d'une étude de cas */
+.breadcrumb { display: flex; flex-wrap: wrap; gap: 0.4rem; font-size: 0.82rem; color: var(--text-muted); margin-bottom: 1.25rem; }
+.breadcrumb a { color: var(--text-muted); }
+.breadcrumb a:hover { color: var(--violet); }
+.breadcrumb span[aria-current] { color: var(--violet); font-weight: 600; }
+.case-title { font-size: clamp(1.7rem, 3.2vw, 2.5rem); max-width: 26ch; line-height: 1.2; }
+.case-layout { display: grid; grid-template-columns: 320px 1fr; gap: 3rem; align-items: start; }
+.case-id { position: sticky; top: 110px; background: var(--bg-card); border: 1px solid var(--border); border-radius: 12px; padding: 1.75rem; box-shadow: var(--shadow-card); }
+.case-id-head { display: flex; align-items: center; gap: 1rem; padding-bottom: 1.25rem; margin-bottom: 1.25rem; border-bottom: 1px solid var(--border); }
+.case-id-logo { flex: 0 0 auto; width: 72px; height: 72px; display: grid; place-items: center; border-radius: 50%; background: var(--bg-lavande); font-size: 2rem; overflow: hidden; }
+.case-id-logo img { width: 100%; height: 100%; object-fit: contain; background: #fff; padding: 8px; }
+.case-id-title { font-family: var(--font-display); font-size: 0.7rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--violet); font-weight: 700; }
+.case-id-client { font-weight: 700; font-size: 1.05rem; color: var(--text); margin-top: 0.2rem; }
+.case-id-client.is-anonymous { font-weight: 600; font-style: italic; color: var(--text-muted); font-size: 0.95rem; }
+.case-id dl { display: grid; gap: 0.9rem; margin-bottom: 1.25rem; }
+.case-id dt { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-light); }
+.case-id dd { font-size: 0.92rem; color: var(--text); line-height: 1.45; margin-top: 0.15rem; }
+.case-id-label { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-light); margin-bottom: 0.5rem; }
+.case-id .case-card-modules { margin-bottom: 0; }
+.case-id-zoho { display: block; margin-top: 1.5rem; padding-top: 1.25rem; border-top: 1px solid var(--border); }
+.case-id-zoho img { height: 34px; width: auto; }
+.case-block { margin-bottom: 2.75rem; }
+.case-block:last-child { margin-bottom: 0; }
+.case-block h2 { display: flex; align-items: center; gap: 0.6rem; font-size: clamp(1.2rem, 2vw, 1.45rem); color: var(--violet); margin-bottom: 1.1rem; }
+.case-block > p { color: var(--text-muted); font-size: 1.02rem; line-height: 1.7; }
+.case-list { list-style: none; display: grid; gap: 0.85rem; }
+.case-list li { position: relative; padding-left: 1.6rem; color: var(--text-muted); font-size: 0.98rem; line-height: 1.65; }
+.case-list li::before { content: ''; position: absolute; left: 0; top: 0.62em; width: 8px; height: 8px; border-radius: 50%; background: var(--lavande-dark); }
+.case-list li strong { color: var(--text); font-weight: 700; }
+.case-results { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; }
+.case-result { background: var(--mint-bg); border-left: 3px solid var(--mint-darker); border-radius: 6px; padding: 1.1rem 1.2rem; }
+.case-result strong { display: block; color: var(--violet); font-size: 0.98rem; margin-bottom: 0.3rem; }
+.case-result span { color: var(--text-muted); font-size: 0.9rem; line-height: 1.55; }
+.case-block .testimonial { margin-top: 0.25rem; }
+
+@media (max-width: 960px) {
+  .case-layout { grid-template-columns: 1fr; gap: 2rem; }
+  .case-id { position: static; }
+}
+@media (max-width: 600px) {
+  .case-grid { grid-template-columns: 1fr; }
+  .sectors-grid { grid-template-columns: repeat(2, 1fr); gap: 0.75rem; }
+  .sector { padding: 1.1rem 0.75rem 1rem; }
+  .sector p { display: none; }
+  .case-filter-reset { margin-left: 0; }
+}
+
+/* =============================================================
+   RÉFÉRENCES CLIENTS — mur de logos (realisations.html#references)
+   et bandeau défilant (index.html#clients)
+   ============================================================= */
+#references { scroll-margin-top: 90px; }
+.ref-grid { display: flex; flex-wrap: wrap; justify-content: center; gap: 1rem; }
+.ref-card { position: relative; flex: 0 1 200px; display: flex; align-items: center; justify-content: center; height: 116px; padding: 1rem 1.25rem; background: #fff; border: 1px solid var(--border); border-radius: 10px; box-shadow: var(--shadow-card); transition: all 0.3s var(--ease); }
+.ref-card img { display: block; width: auto; max-width: 100%; object-fit: contain; }
+a.ref-card:hover, a.ref-card:focus-visible { transform: translateY(-4px); box-shadow: var(--shadow-card-hover); border-color: var(--border-lavande); }
+a.ref-card::after { content: '→'; position: absolute; right: 0.75rem; bottom: 0.5rem; font-size: 0.85rem; color: var(--mint-darker); opacity: 0; transition: opacity 0.3s var(--ease); }
+a.ref-card:hover::after, a.ref-card:focus-visible::after { opacity: 1; }
+.ref-note { margin-top: 1.5rem; text-align: center; color: var(--text-muted); font-size: 0.92rem; font-style: italic; }
+
+.logo-marquee { position: relative; overflow: hidden; margin: 2.5rem 0 1rem; -webkit-mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent); mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent); }
+.logo-track { display: flex; width: max-content; animation: logo-scroll 70s linear infinite; }
+.logo-marquee:hover .logo-track { animation-play-state: paused; }
+.logo-group { display: flex; align-items: center; gap: 4rem; padding-right: 4rem; }
+.logo-item { display: flex; align-items: center; height: 72px; }
+.logo-item img { display: block; width: auto; filter: grayscale(1); opacity: 0.6; transition: filter 0.3s var(--ease), opacity 0.3s var(--ease); }
+.logo-item:hover img { filter: none; opacity: 1; }
+@keyframes logo-scroll { to { transform: translateX(-50%); } }
+.ref-link { text-align: center; margin-bottom: 3.5rem; }
+.ref-link a { font-family: var(--font-display); font-size: 0.75rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--violet); }
+.ref-link a::after { content: ' →'; }
+.reviews-title { text-align: center; font-size: 1.15rem; color: var(--violet); margin-bottom: 1.75rem; }
+@media (prefers-reduced-motion: reduce) {
+  .logo-track { animation: none; width: auto; }
+  .logo-group { flex-wrap: wrap; justify-content: center; gap: 2rem 3rem; padding-right: 0; }
+  .logo-group[aria-hidden="true"] { display: none; }
+  .logo-marquee { -webkit-mask-image: none; mask-image: none; }
+}
+@media (max-width: 600px) {
+  .ref-grid { gap: 0.75rem; }
+  .ref-card { flex-basis: calc(50% - 0.375rem); }
+  .ref-card { height: 96px; padding: 0.75rem; }
+  .ref-card img { max-height: 52px; }
+  .logo-group { gap: 2.5rem; padding-right: 2.5rem; }
+  .logo-item img { max-height: 40px; }
+  .logo-track { animation-duration: 50s; }
+}
+
+/* Logos clients dans les études de cas */
+.case-card-logo { flex: 0 0 auto; display: flex; align-items: center; height: 44px; max-width: 140px; }
+.case-card-logo img { display: block; width: auto; max-width: 100%; object-fit: contain; }
+.case-card-top:has(.case-card-logo) { justify-content: space-between; }
+.case-id-head.has-brand { flex-direction: column; align-items: stretch; gap: 1rem; }
+.case-id-brand { display: flex; align-items: center; justify-content: center; height: 104px; padding: 0.75rem 1rem; background: #fff; border: 1px solid var(--border); border-radius: 8px; }
+.case-id-brand img { display: block; width: auto; max-width: 100%; object-fit: contain; }
+.case-id-client a { color: var(--violet); text-decoration: underline; text-decoration-color: var(--lavande); text-underline-offset: 3px; }

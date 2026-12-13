@@ -3,7 +3,7 @@
 > **Site officiel ROCKET IT** — Partenaire Zoho Officiel Certifié  
 > Document de synthèse technique pour reprise / évolution du projet
 
-**Dernière mise à jour** : 11 juin 2026 (v1.5)  
+**Dernière mise à jour** : 22 novembre 2026 (v1.6)  
 **URL de production** : https://www.rocket-it.fr/  
 **Repo GitHub** : https://github.com/rocket-it-fr/rocket-it-fr.github.io  
 **Statut** : 🟢 EN PRODUCTION
@@ -437,6 +437,17 @@ NS     rocket-it.fr     → nsa/nsb/nsc.n0c.com (PlanetHoster)
 
 ## 🔄 Comment éditer / faire évoluer
 
+### Études de cas (v1.6) — NE PAS modifier les pages `cas-client-*.html` à la main
+Les 14 pages `cas-client-*.html`, la grille de `realisations.html` (entre les balises `<!-- BUILD:... -->`) et la liste des cas dans `sitemap.xml` sont **générées** par `_build/build_cas_clients.py` à partir de `_build/cas_clients_data.py` (source unique).
+1. Modifier `_build/cas_clients_data.py` (texte, modules, témoignage…)
+2. Lancer depuis la racine du site : `python3 _build/build_cas_clients.py`
+3. Uploader sur GitHub les fichiers régénérés
+- **Client anonyme / nommé** : `"client": None` = anonyme (par défaut, tant que le consentement écrit n'est pas reçu). Après accord : `"client": {"nom": "…", "logo": "assets/clients/xxx.png", "site": "https://…"}`
+- **Retirer un cas** (refus du client) : `"publie": False` → la page est supprimée et le cas disparaît de la liste et du sitemap
+- **Logos clients** : fichiers dans `assets/clients/` (WebP détourés, 200 px de haut). La liste `REFERENCES` (fin de `cas_clients_data.py`) alimente le mur de logos (`realisations.html#references`) et le bandeau défilant de l'accueil (`index.html#clients`, balises `BUILD:MARQUEE`). Un logo sans étude de cas publiée s'affiche sans lien. Ne lister que les clients ayant signé l'autorisation. Le calibrage visuel des logos utilise Pillow (`pip install pillow`)
+- **Filtre par secteur** : `realisations.html#secteur-<clé>` (ex. `#secteur-telecom`) — clés dans `SECTEURS`
+- Le dossier `_build/` n'est pas publié par GitHub Pages (Jekyll ignore les dossiers commençant par `_`)
+
 ### Workflow standard (modif simple)
 1. Modifier le fichier dans VSCode + Live Server (test en local)
 2. Sur GitHub : aller dans le repo → cliquer sur le fichier → bouton crayon ✏️ → coller le contenu mis à jour
@@ -616,6 +627,20 @@ dig @nsa.n0c.com www.rocket-it.fr +short  # Serveur source PlanetHoster
 - **Fix bug nav a-propos sur iPad Pro 11" landscape (1194px)** : ajout du media query `1300px` manquant dans le CSS local de `a-propos.html` (nav compacte font 0.82rem, gaps réduits, badge Zoho 36px) — alignement avec le standard de `style.css`
 - **Baseline "Propulsez votre transformation digitale" gardée visible sur mobile** : retrait de `.logo-tagline { display: none; }` du media 1100px dans `style.css` et `a-propos.html` — la baseline reste affichée à toutes les tailles
 - **Font-size baseline réduite sur mobile** : ajout de `.logo-tagline { font-size: 0.6rem; }` dans le media 720px pour qu'elle tienne confortablement sous ROCKET IT sur smartphone (iPhone 15 Pro testé OK)
+
+### v1.6 — Novembre 2026 (études de cas : une URL par cas)
+- **14 pages dédiées `cas-client-*.html`** au format Zoho Case Study : carte d'identité client, À propos, Challenges, Solution, Résultats, témoignage (si disponible), autres réalisations, CTA. JSON-LD `BreadcrumbList` + `Article`
+- **`realisations.html` refondue** : tuiles secteurs cliquables (filtre + URL `#secteur-xxx`), grille de cartes (ancre `#cas-client-xxx` sur chaque carte), texte de confidentialité compatible avec les clients nommés
+- **Générateur** `_build/build_cas_clients.py` + données `_build/cas_clients_data.py` (flag anonyme/nommé, flag publié)
+- **CSS** : bloc « ÉTUDES DE CAS » ajouté à la fin de `style.css` (styles sectors/case-* retirés du CSS local de `realisations.html`)
+- **Sitemap** : URLs de cas ajoutées (à resoumettre dans Search Console)
+- **Références clients nominatives** (autorisations signées, déc. 2026) : 19 logos, mur de références en tête de `realisations.html` (`#references`), bandeau défilant en niveaux de gris sur l'accueil (`#clients`) avec les avis en dessous ; 15 études de cas nominatives dont 2 nouvelles (Nidwork, COSMEGEM) ; NEVEN et Tooly en logo seul
+- **Liens pour l'évaluation partenaire Zoho** : logos → `https://www.rocket-it.fr/realisations.html#references` ; études de cas → pages `cas-client-*.html`
+- **Secteurs** : tuile « BTP & Construction » remplacée par « Aménagement & Agencement » (aucune référence BTP) ; « Collectivités » décrite comme « Marchés publics, projets numériques »
+- **Contenus des cas revus le 13/12/2026** sur les dossiers projets, devis et CRA : 17 études de cas nominatives, dont 2 nouvelles (LoGoPress `cas-client-editeur-cao`, Initiactive 95-78 `cas-client-creation-entreprise`) ; secteur « IA & Data » renommé « Logiciels & IA », secteur « Associations & ESS » ajouté ; mention « projets en cours ou menés à bien » retirée des introductions de références ; lignes « Implantation » et « Mission » retirées des cartes d'identité (choix de James)
+- **Accueil** : bloc « Le dirigeant » (au lieu de « Qui suis-je ? »), cohérent avec la page À propos
+
+- **SEO résultats Google** : page d'accueil et À propos recentrées sur ROCKET IT (et non plus sur James seul) — titre/description À propos réécrits, James présenté comme dirigeant, « Besançon » retiré des descriptions (portée France & international), « Ex-DSI » supprimé, parcours du dirigeant exclu des extraits Google (`data-nosnippet`), méthode rédigée au « nous »
 
 ---
 
