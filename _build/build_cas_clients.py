@@ -390,7 +390,10 @@ def build_references():
         h = logo_height(logo)
         img = '<img src="%s" alt="Logo %s" loading="lazy" style="height:%dpx">' % (logo, attr(nom), h)
         # Bandeau défilant : chargement immédiat (le lazy-loading ne se déclenche pas sur un élément animé hors écran, notamment sur iPhone)
-        img_m = '<img src="%s" alt="%s" decoding="async" style="height:%dpx">' % (logo, attr(nom), round(h * 0.8))
+        # width/height donnent les proportions avant chargement : la largeur du bandeau est stable dès l'ouverture (Safari)
+        hm = round(h * 0.8)
+        img_m = '<img src="%s" alt="%s" width="%d" height="%d" decoding="async" style="height:%dpx">' % (
+            logo, attr(nom), round(hm * logo_ratio(logo)), hm, hm)
         if slug and slug in SLUGS_PUBLIES:
             tiles.append('        <a class="ref-card" href="%s.html" title="Voir l\'étude de cas %s">%s</a>' % (slug, attr(nom), img))
             items.append('<a class="logo-item" href="%s.html" tabindex="-1">%s</a>' % (slug, img_m))
@@ -404,7 +407,9 @@ def build_references():
                '          <div class="logo-group">%s</div>\n'
                '          <div class="logo-group" aria-hidden="true">%s</div>\n'
                '        </div>\n'
-               '      </div>') % (group, group)
+               '      </div>\n'
+               '      <script>window.addEventListener("load",function(){var t=document.querySelector(".logo-track");'
+               'if(t){t.style.animation="none";void t.offsetWidth;t.style.animation="";}});</script>') % (group, group)
     write("index.html", replace_block(read("index.html"), "MARQUEE", marquee))
 
 
