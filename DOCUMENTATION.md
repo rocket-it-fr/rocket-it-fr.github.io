@@ -644,4 +644,4 @@ dig @nsa.n0c.com www.rocket-it.fr +short  # Serveur source PlanetHoster
 
 ---
 
-*Ce document est conçu pour permettre la reprise du projet par un développeur ou par James dans une nouvelle conversation Claude. Il contient tous les éléments structurels, conventionnels et opérationnels pour faire évoluer le site sans casser l'existant.*
+*Ce document est conçu pour permettre la reprise du projet par un développeur ou par James dans une nouvelle conversation Claude. Il contient tous les éléments structurels, conventionnels et opérationnels pour faire évoluer le site sans casser l'existant. *
