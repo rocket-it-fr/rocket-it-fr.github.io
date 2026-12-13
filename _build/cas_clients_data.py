@@ -50,6 +50,46 @@ TEMOIGNAGES = {
         "texte": "Je tiens à remercier sincèrement James pour son implication sur un projet lié à notre collectivité. Son professionnalisme hors pair, son expertise et sa rigueur ont été d'une aide précieuse tout au long de notre collaboration. Ce fut un réel plaisir de travailler avec lui.",
         "nom": "Clarisse", "role": "Chargée de communication · Mars 2026",
     },
+    "nidwork": {
+        "texte": "Très bonne expérience avec James pour notre intégration Zoho. Il a repris un chantier commencé par une autre société et a tout remis à plat : une base propre, structurée et conforme aux règles de facturation. Il a été très réactif dès le premier contact et nous a fait une offre particulièrement intéressante. Son travail est de grande qualité. On sent qu'il maîtrise parfaitement l'écosystème Zoho, et il est toujours de bon conseil pour trouver la solution la plus adaptée à nos besoins. Nous ferons de nouveau appel à lui pour nos prochaines évolutions. Je le recommande sans hésiter !",
+        "nom": "Nidwork", "role": "Avis Zoho · Novembre 2026",
+    },
+    "cosmegem": {
+        "texte": "J'ai eu le plaisir de travailler avec James Cauliez, de ROCKET IT, sur le support et le développement de notre environnement Zoho. James est un consultant remarquable, toujours attentif, accessible, disponible et très réactif. Il prend le temps de comprendre notre activité, nos enjeux et nos besoins opérationnels afin de proposer des solutions concrètes, adaptées à nos exigences. Au-delà de son expertise technique et de sa connaissance de Zoho, j'apprécie particulièrement son engagement, son sens de la résolution de problèmes et sa réelle volonté de faire avancer les projets. Il ne se contente pas d'apporter des réponses techniques : il fait un vrai effort pour comprendre le fonctionnement de notre entreprise et la manière dont Zoho peut le mieux répondre à nos besoins. James est un véritable partenaire de confiance, et je le recommande, ainsi que ROCKET IT, sans hésitation. Je recommande vivement James, à 300 % !",
+        "nom": "COSMEGEM", "role": "Avis Zoho, traduit de l'anglais · Novembre 2026",
+    },
+    "groupebf": {
+        "texte": "Très satisfait de notre collaboration pour l'intégration et le déploiement de nos solutions Zoho. Le partenaire a su comprendre nos enjeux métiers et nous proposer des configurations adaptées. Un grand merci pour sa disponibilité, sa pédagogie et la qualité du suivi tout au long du projet.",
+        "nom": "Groupe BF", "role": "Avis Zoho · Novembre 2026",
+    },
+    "artemis": {
+        "texte": "Nous avons fait appel à ROCKET IT, et à James Cauliez, pour faire évoluer notre Zoho CRM chez Artemis Paysages. C'est un choix que je recommande sans hésiter. James commence par comprendre le métier avant de parler outil. Nos activités sont très variées : création paysagère, entretien d'espaces verts, vente de végétaux et showroom. Il a pris le temps de comprendre chacune d'elles et la façon dont nos équipes travaillent au quotidien. Résultat : le CRM s'adapte à notre organisation, et non l'inverse. Il est à l'écoute, pose les bonnes questions et sait reformuler nos besoins avec justesse. Il reste disponible, pédagogue et patient avec chaque utilisateur, quel que soit son niveau. Sa maîtrise technique de Zoho est solide. Il a mis en place des profils par métier (direction, commercial, comptabilité, production…) avec des mises en page, des règles et des processus adaptés à chacun. Son suivi est rigoureux et transparent, avec un compte rendu d'activité chaque mois. Ses 20 ans d'expérience en DSI apportent une vraie hauteur de vue et des conseils pragmatiques. Si vous cherchez un partenaire Zoho compétent, impliqué et humain, ROCKET IT est un excellent choix.",
+        "nom": "Artemis Paysages", "role": "Avis Zoho · Décembre 2026",
+    },
+    "khartes": {
+        "texte": "Bonne compréhension de nos besoins. Bonne mise en place et lancement des solutions Zoho, en conformité avec les prestations annoncées et en phase avec notre organisation.",
+        "nom": "Khartês Packaging", "role": "Avis Zoho · Décembre 2026",
+    },
+    "christine": {
+        "texte": "James a très vite compris les besoins et les enjeux de notre PME. Il nous accompagne efficacement pour mettre en place les solutions dont nous avons besoin, et il est force de propositions toujours pertinentes. Sa parfaite connaissance du Zoho a permis une mise en place rapide. Vraiment un professionnel en qui on peut placer sa confiance !",
+        "nom": "Christine", "role": "Directrice administrative · Juin 2026",
+    },
+    "david": {
+        "texte": "James est un professionnel de ZOHO qui nous accompagne dans les réflexions de cadrage et de mise en œuvre. Sa disponibilité et son accompagnement sont un atout pour notre entreprise. Merci James !",
+        "nom": "David", "role": "Dirigeant · Mars 2026",
+    },
+    "louis": {
+        "texte": "Au-delà de ses qualités humaines, James fait preuve d'une grande rigueur, de curiosité et d'une réelle proactivité. Il ne se contente pas d'exécuter un cahier des charges : il cherche à comprendre nos enjeux, anticipe nos besoins et les traduit efficacement d'un point de vue technique. Cette capacité à prendre de la hauteur et à être force de proposition le distingue dans son écosystème.",
+        "nom": "Louis", "role": "Responsable du développement · Mars 2026",
+    },
+    "raphael": {
+        "texte": "Super écoute, très proactif. Propose des bonnes idées et des réalisations top. Je recommande bien sûr !",
+        "nom": "Raphael", "role": "Dirigeant · Mars 2026",
+    },
+    "clement": {
+        "texte": "James a réalisé un travail remarquable en paramétrant Zoho pour notre entreprise. Il a fait preuve d'un grand professionnalisme, d'une excellente compréhension de nos besoins spécifiques et d'une réactivité exemplaire tout au long du projet. Son expertise technique et sa capacité à expliquer clairement les fonctionnalités ont grandement facilité notre adoption de l'outil.",
+        "nom": "Clément", "role": "CEO · Août 2025",
+    },
 }
 
 # ---------------------------------------------------------------------------
@@ -93,7 +133,7 @@ CAS = [
             ("Une architecture évolutive", "un nouveau centre se traduit par une nouvelle organisation Books, sans refonte."),
         ],
         "modules": ["CRM", "Books", "Learn", "Deluge", "Pennylane", "Prélèvements SEPA"],
-        "temoignage": None,
+        "temoignage": "nidwork",
     },
     {
         "slug": "cas-client-cybersecurite", "ref": "Brixio",
@@ -173,7 +213,7 @@ CAS = [
             ("Un seul écosystème", "pour le commercial, le support, le marketing et les RH, piloté dans Zoho Analytics."),
         ],
         "modules": ["CRM", "Desk", "RouteIQ", "WorkDrive", "Cliq", "Learn", "Campaigns", "Social", "Survey", "Projects", "People", "Recruit", "Analytics", "Deluge"],
-        "temoignage": None,
+        "temoignage": "groupebf",
     },
     {
         "slug": "cas-client-distribution-cosmetiques", "ref": "COSMEGEM",
@@ -210,7 +250,7 @@ CAS = [
             ("Un socle prêt pour la croissance", "nouvelles marques et nouveaux clients, sans refonte."),
         ],
         "modules": ["CRM", "Books", "Inventory", "Deluge", "GoCardless", "Pennylane"],
-        "temoignage": None,
+        "temoignage": "cosmegem",
     },
     {
         "slug": "cas-client-equipements-ludiques", "ref": "Play in Business",
@@ -247,7 +287,7 @@ CAS = [
             ("Un SAV structuré", "avec un portail client aux couleurs de l'entreprise."),
         ],
         "modules": ["CRM", "Projects", "Desk", "Flow", "Deluge", "Blueprint"],
-        "temoignage": None,
+        "temoignage": "christine",
     },
     {
         "slug": "cas-client-paysagisme", "ref": "Artemis",
@@ -284,7 +324,7 @@ CAS = [
             ("Une base clients fiabilisée", "adresses normalisées et géocodées."),
         ],
         "modules": ["CRM", "Sign", "WorkDrive", "Cliq", "Deluge", "Blueprint", "Google Maps", "SMS"],
-        "temoignage": None,
+        "temoignage": "artemis",
     },
     {
         "slug": "cas-client-notarial", "ref": "C&C Notaires",
@@ -321,7 +361,7 @@ CAS = [
             ("Un CRM ouvert", "à l'IA et aux outils partenaires, dans un cadre maîtrisé."),
         ],
         "modules": ["CRM", "Canvas", "Sandbox", "Deluge", "Google Maps", "API", "MCP Server"],
-        "temoignage": None,
+        "temoignage": "louis",
     },
     {
         "slug": "cas-client-packaging", "ref": "Khartès",
@@ -356,7 +396,7 @@ CAS = [
             ("Des stocks maîtrisés", "avec le suivi des réceptions."),
         ],
         "modules": ["CRM", "Books", "Inventory"],
-        "temoignage": None,
+        "temoignage": "khartes",
     },
     {
         "slug": "cas-client-editeur-cao", "ref": "LoGoPress",
@@ -461,7 +501,7 @@ CAS = [
             ("Une base saine", "pour accompagner la croissance de l'éditeur."),
         ],
         "modules": ["CRM", "Deluge", "Pappers"],
-        "temoignage": None,
+        "temoignage": "clement",
     },
     {
         "slug": "cas-client-telecom-b2b", "ref": "I-Convergence",
@@ -496,7 +536,7 @@ CAS = [
             ("Une équipe commerciale outillée", "pour qualifier ses prospects."),
         ],
         "modules": ["CRM", "WorkDrive", "Deluge", "Blueprint", "MCP"],
-        "temoignage": None,
+        "temoignage": "raphael",
     },
     {
         "slug": "cas-client-telephonie-ip", "ref": "Novelcom",
@@ -532,7 +572,7 @@ CAS = [
             ("Un pilotage en temps réel", "de l'efficacité commerciale."),
         ],
         "modules": ["CRM", "Kiosk", "Blueprint", "Deluge"],
-        "temoignage": None,
+        "temoignage": "david",
     },
     {
         "slug": "cas-client-telecom-it-pro", "ref": "Newlink",
